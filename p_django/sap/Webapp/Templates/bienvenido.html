@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenido</title>
+</head>
+<body>
+    <h1>Bienvenido al Sistema de Administracion de Personas</h1>
+    <div> Numero de personas: {{ numero_personas }} </div>
+    <div>
+        <a href="{% url 'nueva' %}">Crear nueva persona</a>
+        <!-- <a href="/nueva_persona/>Crear nueva persona</a> -->
+    </div>
+
+    <div>
+        <ul>
+            {% for persona in lista_personas %}
+                <li>
+                    Persona {{ persona.id }}: {{ persona.nombre }} {{ persona.apellido }} {{ persona.email }} {{ persona.edad }}
+                    <a href="{% url 'detalle' persona.id %}">Detalle</a>
+                    <a href="{% url 'eliminar' persona.id %}">Eliminar</a>
+                </li>
+
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
